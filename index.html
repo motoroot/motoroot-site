@@ -71,7 +71,7 @@ button,input,select{font:inherit;font-size:16px}
   <section class="hero">
    <div>
     <h1>Egzozdan kaska, tüm MotoRoot ürünleri tek yerde</h1>
-    <p>Shopier mağazamızdaki ve sahibinden ilanlarımızdaki ürünleri burada birlikte görün. Ürünü bulun, ilanından satın alın ya da WhatsApp'tan sorun.</p>
+    <p>Shopier mağazamızdaki ve sahibinden ilanlarımızdaki ürünleri burada birlikte görün. Ürünü bulun; Shopier'den, sahibinden'den ya da WhatsApp'tan sipariş verin.</p>
     <div class="stats" id="stats"></div>
     <form class="search" id="sf" role="search">
      <input id="q" type="search" placeholder="Ürün ara: Akrapoviç, Dainese mont, vizör…" aria-label="Ürün ara" autocomplete="off">
@@ -151,17 +151,31 @@ main{padding:22px 0 40px}
 .bd h3{font:600 15px/1.35 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pr{font:700 24px/1 "Barlow Condensed",sans-serif;margin-top:auto;padding-top:4px}
 .pr small{font-size:15px}
-.acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:6px}
+.acts{display:grid;gap:6px;margin-top:6px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;padding:0 10px;text-align:center}
 .go{background:var(--ink);color:var(--bg)}
-.wa{background:#1fa855;color:#fff;width:48px}
-.wa svg{width:22px;height:22px}
+.go.p{background:var(--shop);color:#fff}
+.go.s{background:var(--sah);color:#1a1a1a}
+.go.off{background:var(--line);color:var(--mute);pointer-events:none}
+.wa{background:#1fa855;color:#fff;gap:5px}
+.wa svg{width:20px;height:20px;flex:none}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mute);line-height:1.45}
+.how b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;margin-bottom:2px}
+.how i{width:10px;height:10px;border-radius:50%;flex:none}
+@media(max-width:700px){.how{grid-template-columns:1fr;gap:6px}.how div{padding:10px 12px;font-size:13px}}
+@media(max-width:520px){.wa .x{display:none}}
 .more{display:flex;justify-content:center;margin-top:26px}
 .more button{min-height:48px;padding:0 28px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
 .load{padding:60px 0;text-align:center;color:var(--mute)}
 </style>
 <main class="wrap">
+<section class="how" aria-label="Nasıl sipariş verilir">
+ <div><b><i style="background:var(--shop)"></i>Shopier ile kartla öde</b>Mor butonlu ürünlerde Shopier'in güvenli ödeme sayfasında kredi kartıyla ödeyin.</div>
+ <div><b><i style="background:var(--sah)"></i>sahibinden ile satın al</b>Sarı butonlu ürünleri sahibinden.com'daki ilanımızdan satın alabilirsiniz.</div>
+ <div><b><i style="background:#1fa855"></i>WhatsApp ile sipariş</b>Ürün adı ve fiyatı mesaja otomatik yazılır. Havale/EFT ile ödeme veya mağazadan teslim için bize yazın.</div>
+</section>
  <div class="grid" id="grid"></div>
  <p class="load" id="load">Ürünler yükleniyor…</p>
  <div class="more"><button type="button" id="more" hidden>Daha fazla göster</button></div>
@@ -223,8 +237,10 @@ function chips(){
 }
 function card(p){
  const s=p.src==='s';
- const msg=encodeURIComponent(`Merhaba, "${p.t}" ürünü hakkında bilgi almak istiyorum. ${p.L}`);
- return `<article class="card"><div class="ph"><img decoding="async" data-id="${esc(p.id)}" data-g="${p.g}" alt="${esc(p.t)}"><span class="tag ${s?'s':'p'}">${s?'sahibinden':'Shopier'}</span>${p.so?'<span class="out">Tükendi</span>':''}</div><div class="bd"><span class="cat">${esc(p.u&&p.u!=='Diğer'?p.u:p.c)}</span><h3>${esc(p.t)}</h3>${(p.b||p.z||p.m)?`<div class="meta">${[p.b,p.z&&('Beden '+p.z),p.m].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="pr">${p.p?tl(p.p)+' <small>TL</small>':''}</div><div class="acts"><a target="_blank" rel="noopener" class="btn go" href="${esc(p.L)}">${s?"sahibinden'de gör":"Shopier'den al"}</a><a target="_blank" rel="noopener" class="btn wa" href="https://wa.me/905464368220?text=${msg}" aria-label="WhatsApp ile sor">${WA}</a></div></div></article>`;
+ const pr=p.p?` (${tl(p.p)} TL)`:'';
+ const msg=encodeURIComponent(p.so?`Merhaba, "${p.t}" ürünü tekrar stoğa gelecek mi? ${p.L}`:`Merhaba, "${p.t}"${pr} ürününü sipariş vermek istiyorum. ${p.L}`);
+ const buy=p.so?`<span class="btn go off">Tükendi</span>`:`<a target="_blank" rel="noopener" class="btn go ${s?'s':'p'}" href="${esc(p.L)}">${s?"sahibinden'den al":"Shopier'den al"}</a>`;
+ return `<article class="card"><div class="ph"><img decoding="async" data-id="${esc(p.id)}" data-g="${p.g}" alt="${esc(p.t)}"><span class="tag ${s?'s':'p'}">${s?'sahibinden':'Shopier'}</span>${p.so?'<span class="out">Tükendi</span>':''}</div><div class="bd"><span class="cat">${esc(p.u&&p.u!=='Diğer'?p.u:p.c)}</span><h3>${esc(p.t)}</h3>${(p.b||p.z||p.m)?`<div class="meta">${[p.b,p.z&&('Beden '+p.z),p.m].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="pr">${p.p?tl(p.p)+' <small>TL</small>':''}</div><div class="acts">${buy}<a target="_blank" rel="noopener" class="btn wa" href="https://wa.me/905464368220?text=${msg}">${WA}${p.so?'Stok sor':'WhatsApp<span class="x">ile sipariş</span>'}</a></div></div></article>`;
 }
 function apply(){
  const q=norm(st.q.trim());
