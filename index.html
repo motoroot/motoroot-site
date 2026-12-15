@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121314);--card:light-dark(#fff,#1c1d1f);--ink:light-dark(#18191b,#ecebe8);--mute:light-dark(#62656b,#a3a6ab);--line:light-dark(#e2dfd8,#2c2e31);--band:#17181a;--red:light-dark(#141414,#ededed);--red2:light-dark(#141414,#ededed);--onred:light-dark(#fff,#141414);--silver:#a3a3a3;--sah:#a3a3a3;--shop:light-dark(#141414,#ededed)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121314);--card:light-dark(#fff,#1c1d1f);--ink:light-dark(#18191b,#ecebe8);--mute:light-dark(#62656b,#a3a6ab);--line:light-dark(#e2dfd8,#2c2e31);--band:#17181a;--red:light-dark(#141414,#ededed);--red2:light-dark(#141414,#ededed);--onred:light-dark(#fff,#141414);--silver:#a3a3a3;--sah:#ffd100;--shop:#5b2bd6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -66,7 +66,7 @@ button,input,select{font:inherit;font-size:16px}
   <nav class="nav">
    <a class="logo" href="#" aria-label="MotoRoot ana sayfa"><img src="img/logo-112.png" alt="MotoRoot logosu" width="48" height="56"><span>Moto<b>Root</b></span></a>
    <div class="links">
-    <a target="_blank" rel="noopener" class="pill" href="https://www.shopier.com/MotoRoot"><i style="background:#fff"></i>Shopier mağazası</a>
+    <a target="_blank" rel="noopener" class="pill" href="https://www.shopier.com/MotoRoot"><i style="background:#8f6bff"></i>Shopier mağazası</a>
     <a target="_blank" rel="noopener" class="pill" href="https://www.sahibinden.com/arama?userId=aXYoNxjYuUd0ksqsPAI4Hlg"><i style="background:var(--sah)"></i>sahibinden ilanları</a>
    </div>
   </nav>
@@ -146,7 +146,7 @@ main{padding:22px 0 40px}
 .ph{position:relative;aspect-ratio:1;background:light-dark(#e9e6df,#26272a)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .tag{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
-.tag.s{background:#fff;color:#141414;box-shadow:inset 0 0 0 1.5px #141414}.tag.p{background:#141414;color:#fff}
+.tag.s{background:var(--sah);color:#1a1a1a}.tag.p{background:var(--shop);color:#fff}
 .out{position:absolute;inset:auto 8px 8px auto;background:#18191bcc;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
 .bd{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .cat{font-size:12px;color:var(--mute);font-weight:500}
@@ -156,8 +156,8 @@ main{padding:22px 0 40px}
 .acts{display:grid;gap:6px;margin-top:6px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;padding:0 10px;text-align:center}
 .go{background:var(--ink);color:var(--bg)}
-.go.p{background:var(--red);color:var(--onred)}
-.go.s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.go.p{background:var(--shop);color:#fff}
+.go.s{background:var(--sah);color:#1a1a1a}
 .go.off{background:var(--line);color:var(--mute);pointer-events:none}
 .wa{background:#1fa855;color:#fff;gap:5px}
 .wa svg{width:20px;height:20px;flex:none}
@@ -174,8 +174,8 @@ main{padding:22px 0 40px}
 </style>
 <main class="wrap">
 <section class="how" aria-label="Nasıl sipariş verilir">
- <div><b><i style="background:var(--shop)"></i>Shopier ile kartla öde</b>Siyah “Shopier'den al” butonlu ürünlerde Shopier'in güvenli ödeme sayfasında kredi kartıyla ödeyin.</div>
- <div><b><i style="background:var(--sah)"></i>sahibinden ile satın al</b>Çerçeveli “sahibinden'den al” butonlu ürünleri sahibinden.com'daki ilanımızdan satın alabilirsiniz.</div>
+ <div><b><i style="background:var(--shop)"></i>Shopier ile kartla öde</b>Mor “Shopier'den al” butonlu ürünlerde Shopier'in güvenli ödeme sayfasında kredi kartıyla ödeyin.</div>
+ <div><b><i style="background:var(--sah)"></i>sahibinden ile satın al</b>Sarı “sahibinden'den al” butonlu ürünleri sahibinden.com'daki ilanımızdan satın alabilirsiniz.</div>
  <div><b><i style="background:#1fa855"></i>WhatsApp ile sipariş</b>Ürün adı ve fiyatı mesaja otomatik yazılır. Havale/EFT ile ödeme veya mağazadan teslim için bize yazın.</div>
 </section>
  <div class="grid" id="grid"></div>
