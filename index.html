@@ -61,6 +61,7 @@ button,input,select{font:inherit;font-size:16px}
 .mosaic img:nth-child(2){transform:translateY(18px)}.mosaic img:nth-child(5){transform:translateY(18px)}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.mosaic{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.mosaic img:nth-child(n){transform:none}}
 </style>
+<div id="duyuru" hidden style="background:#ffd100;color:#141414;text-align:center;font-weight:700;padding:10px 16px;font-size:15px"></div>
 <header class="top">
  <div class="wrap">
   <nav class="nav">
@@ -72,8 +73,8 @@ button,input,select{font:inherit;font-size:16px}
   </nav>
   <section class="hero">
    <div>
-    <h1>Egzozdan kaska, tüm MotoRoot ürünleri tek yerde</h1>
-    <p>Shopier mağazamızdaki ve sahibinden ilanlarımızdaki ürünleri burada birlikte görün. Ürünü bulun; Shopier'den, sahibinden'den ya da WhatsApp'tan sipariş verin.</p>
+    <h1 data-k="hero_baslik">Egzozdan kaska, tüm MotoRoot ürünleri tek yerde</h1>
+    <p data-k="hero_metin">Shopier mağazamızdaki ve sahibinden ilanlarımızdaki ürünleri burada birlikte görün. Ürünü bulun; Shopier'den, sahibinden'den ya da WhatsApp'tan sipariş verin.</p>
     <div class="stats" id="stats"></div>
     <form class="search" id="sf" role="search">
      <input id="q" type="search" placeholder="Ürün ara: Akrapoviç, Dainese mont, vizör…" aria-label="Ürün ara" autocomplete="off">
@@ -174,9 +175,9 @@ main{padding:22px 0 40px}
 </style>
 <main class="wrap">
 <section class="how" aria-label="Nasıl sipariş verilir">
- <div><b><i style="background:var(--shop)"></i>Shopier ile kartla öde</b>Mor “Shopier'den al” butonlu ürünlerde Shopier'in güvenli ödeme sayfasında kredi kartıyla ödeyin.</div>
- <div><b><i style="background:var(--sah)"></i>sahibinden ile satın al</b>Sarı “sahibinden'den al” butonlu ürünleri sahibinden.com'daki ilanımızdan satın alabilirsiniz.</div>
- <div><b><i style="background:#1fa855"></i>WhatsApp ile sipariş</b>Ürün adı ve fiyatı mesaja otomatik yazılır. Havale/EFT ile ödeme veya mağazadan teslim için bize yazın.</div>
+ <div><b><i style="background:var(--shop)"></i><span data-k="siparis.0.baslik">Shopier ile kartla öde</span></b><span data-k="siparis.0.metin">Mor “Shopier'den al” butonlu ürünlerde Shopier'in güvenli ödeme sayfasında kredi kartıyla ödeyin.</span></div>
+ <div><b><i style="background:var(--sah)"></i><span data-k="siparis.1.baslik">sahibinden ile satın al</span></b><span data-k="siparis.1.metin">Sarı “sahibinden'den al” butonlu ürünleri sahibinden.com'daki ilanımızdan satın alabilirsiniz.</span></div>
+ <div><b><i style="background:#1fa855"></i><span data-k="siparis.2.baslik">WhatsApp ile sipariş</span></b><span data-k="siparis.2.metin">Ürün adı ve fiyatı mesaja otomatik yazılır. Havale/EFT ile ödeme veya mağazadan teslim için bize yazın.</span></div>
 </section>
  <div class="grid" id="grid"></div>
  <p class="load" id="load">Ürünler yükleniyor…</p>
@@ -200,8 +201,8 @@ main{padding:22px 0 40px}
 .revs .src{font-size:13px;color:var(--mute);margin-top:12px}
 </style>
 <section class="revs" aria-labelledby="revh"><div class="wrap">
- <div class="hd"><h2 id="revh">Müşterilerimiz ne diyor?</h2><a class="score" target="_blank" rel="noopener" href="https://www.google.com/maps?cid=17752369017940977366" aria-label="Google'da 4,9 puan, 200 yorum"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg><b>4,9</b><span class="st">★★★★★</span><span>200 yorum</span></a></div>
- <div class="grid"><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>Akrapovic egzoz satın aldım 3. Günü elime ulaştı. Tek başıma 1 saatte takabildim montajı çok rahat. Kargosu aşırı özenilmiş paketlemesi harikaydı. İlgileri alakaları zaten tartışmaya kapalı :). Emeği geçen herkese teşekkür ederim. Güvenilir satıcı. Bir arkadaşım tavsiye etmişti, bende herkese tavsiye ediyorum.</blockquote><figcaption><b>Orhun A.</b> · Google yorumu</figcaption></figure><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>İşletmeye girdiğiniz anda Profesyonelliği hissediyorsunuz. Tesadüfen yoldan geçerken girip İnterkom aldım. Teknolojik ürün kulaklığın birinde problem oldu ertesi gün gittim tek bi lafımı ikiletmedi. Kendi uğraştı şirketle görüştü sorunu teyitledi ve bekletmeden yenisini verdi. A&#x27; danZ &#x27; ye işletmesinde herşey mevcut. Saygılı ve çözüm üretici 🙏</blockquote><figcaption><b>Uğur G.</b> · Google yorumu</figcaption></figure><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>450nk için motor koruma aldım ürünü çok beğendim. Montaj konusunda arkadaş yardımcı oldu. Çok ilgili çok yardımsever. Herkese tavsiye ederim. Kesinlikle uğramanız gereken bir yer.</blockquote><figcaption><b>Sinan S.</b> · Google yorumu</figcaption></figure><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>Kaliteli ve güvenilir esnaf her bütçeye uygun ürün var ben çok kez ürün aldım ve memnun kaldım ödeme seçenekleri olarakta gayet iyi her türlü sorularınıza cevap bulabiliyorsunuz bu işletmeyi herkese tavsiye ederim.</blockquote><figcaption><b>Yunus K.</b> · Google yorumu</figcaption></figure></div>
+ <div class="hd"><h2 id="revh" data-k="yorumlar_baslik">Müşterilerimiz ne diyor?</h2><a class="score" target="_blank" rel="noopener" href="https://www.google.com/maps?cid=17752369017940977366" aria-label="Google'da 4,9 puan, 200 yorum"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg><b data-k="google_puan">4,9</b><span class="st">★★★★★</span><span><span data-k="google_yorum_sayisi">200</span> yorum</span></a></div>
+ <div class="grid" id="rvgrid"><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>Akrapovic egzoz satın aldım 3. Günü elime ulaştı. Tek başıma 1 saatte takabildim montajı çok rahat. Kargosu aşırı özenilmiş paketlemesi harikaydı. İlgileri alakaları zaten tartışmaya kapalı :). Emeği geçen herkese teşekkür ederim. Güvenilir satıcı. Bir arkadaşım tavsiye etmişti, bende herkese tavsiye ediyorum.</blockquote><figcaption><b>Orhun A.</b> · Google yorumu</figcaption></figure><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>İşletmeye girdiğiniz anda Profesyonelliği hissediyorsunuz. Tesadüfen yoldan geçerken girip İnterkom aldım. Teknolojik ürün kulaklığın birinde problem oldu ertesi gün gittim tek bi lafımı ikiletmedi. Kendi uğraştı şirketle görüştü sorunu teyitledi ve bekletmeden yenisini verdi. A&#x27; danZ &#x27; ye işletmesinde herşey mevcut. Saygılı ve çözüm üretici 🙏</blockquote><figcaption><b>Uğur G.</b> · Google yorumu</figcaption></figure><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>450nk için motor koruma aldım ürünü çok beğendim. Montaj konusunda arkadaş yardımcı oldu. Çok ilgili çok yardımsever. Herkese tavsiye ederim. Kesinlikle uğramanız gereken bir yer.</blockquote><figcaption><b>Sinan S.</b> · Google yorumu</figcaption></figure><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>Kaliteli ve güvenilir esnaf her bütçeye uygun ürün var ben çok kez ürün aldım ve memnun kaldım ödeme seçenekleri olarakta gayet iyi her türlü sorularınıza cevap bulabiliyorsunuz bu işletmeyi herkese tavsiye ederim.</blockquote><figcaption><b>Yunus K.</b> · Google yorumu</figcaption></figure></div>
  <div class="cta"><a target="_blank" rel="noopener" href="https://www.google.com/maps/place/MotoRoot/@36.8880967,30.6828888,17z/data=!4m8!3m7!1s0x14c391460e00ff31:0xf65d1590d405a6d6!8m2!3d36.8880967!4d30.6828888!9m1!1b1">Tüm yorumları Google'da gör</a></div>
  <p class="src">Yorumlar MotoRoot'un Google İşletme Profili'nden alınmıştır; puan ve yorum sayısı 15 Aralık 2026 itibarıyladır.</p>
 </div></section>
@@ -221,13 +222,28 @@ footer .note{grid-column:1/-1;font-size:13px;color:#9a9893;border-top:1px solid 
 </style>
 <footer>
  <div class="wrap">
-  <div class="sig"><img src="img/logo-240.png" alt="MotoRoot logosu" width="102" height="120" loading="lazy"><div><h2>Moto<span style="color:var(--silver)">Root</span></h2><p>İkinci el ve sıfır motosiklet ekipmanı, egzoz ve aksesuar.</p></div></div><div class="adr"><h2>Adres</h2><p>Varlık Mah. Piri Reis Cad. No:26/A<br>Çandıroğlu Apt., 07050 Muratpaşa / Antalya</p><p>Pazartesi–Cumartesi 10:00–19:00</p><p class="maplinks"><a target="_blank" rel="noopener" href="https://www.google.com/maps?cid=17752369017940977366">Google Haritalar'da aç</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.8880967,30.6828888">Yol tarifi al</a></p></div>
-  <div><h2>İletişim</h2><p>WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/905464368220">0546 436 82 20</a></p><p>Telefon: 0242 237 82 20</p><p>E-posta: motoroot020@gmail.com</p></div>
+  <div class="sig"><img src="img/logo-240.png" alt="MotoRoot logosu" width="102" height="120" loading="lazy"><div><h2>Moto<span style="color:var(--silver)">Root</span></h2><p data-k="magaza_aciklama">İkinci el ve sıfır motosiklet ekipmanı, egzoz ve aksesuar.</p></div></div><div class="adr"><h2>Adres</h2><p data-k="adres" style="white-space:pre-line">Varlık Mah. Piri Reis Cad. No:26/A
+Çandıroğlu Apt., 07050 Muratpaşa / Antalya</p><p data-k="saatler">Pazartesi–Cumartesi 10:00–19:00</p><p class="maplinks"><a target="_blank" rel="noopener" href="https://www.google.com/maps?cid=17752369017940977366">Google Haritalar'da aç</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.8880967,30.6828888">Yol tarifi al</a></p></div>
+  <div><h2>İletişim</h2><p>WhatsApp: <a target="_blank" rel="noopener" href="https://wa.me/905464368220" data-k="whatsapp">0546 436 82 20</a></p><p>Telefon: <span data-k="telefon">0242 237 82 20</span></p><p>E-posta: <span data-k="eposta">motoroot020@gmail.com</span></p></div>
   <div><h2>Mağazalar</h2><p><a target="_blank" rel="noopener" href="https://www.shopier.com/MotoRoot">Shopier: shopier.com/MotoRoot</a></p><p><a target="_blank" rel="noopener" href="https://www.sahibinden.com/arama?userId=aXYoNxjYuUd0ksqsPAI4Hlg">sahibinden.com: MotoRoot ilanları</a></p></div>
   <div class="map"><iframe title="MotoRoot Google Haritalar konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?cid=17752369017940977366&amp;hl=tr&amp;z=17&amp;output=embed"></iframe></div>
   <p class="note" id="note">Ürün bilgileri ve fiyatlar 14 Aralık 2026 tarihinde Shopier ve sahibinden'den alındı; Shopier ürünleri aynı gün 15:45'te güncellendi. Güncel fiyat ve stok için ürünün ilanına bakın.</p>
  </div>
 </footer>
+<script>
+(function(){
+ function get(o,k){return k.split('.').reduce(function(a,x){return a==null?a:a[x]},o)}
+ fetch('content/site.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(c){
+  if(!c)return;
+  document.querySelectorAll('[data-k]').forEach(function(e){var v=get(c,e.dataset.k);if(typeof v==='string'&&v.trim())e.textContent=v});
+  var d=document.getElementById('duyuru');if(d&&c.duyuru&&c.duyuru.trim()){d.textContent=c.duyuru;d.hidden=false}
+  var g=document.getElementById('rvgrid');
+  if(g&&Array.isArray(c.yorumlar)&&c.yorumlar.length){g.innerHTML='';c.yorumlar.forEach(function(y){if(!y||!y.metin)return;var f=document.createElement('figure');f.className='rv';f.innerHTML='<div class="st" aria-label="5 yıldız">★★★★★</div><blockquote></blockquote><figcaption><b></b> · Google yorumu</figcaption>';f.querySelector('blockquote').textContent=y.metin;f.querySelector('b').textContent=y.isim||'';g.appendChild(f)})}
+  if(c.whatsapp){var w=c.whatsapp.replace(/\D/g,'');if(w.length>=10){w='90'+w.slice(-10);document.querySelectorAll('a[data-k=whatsapp]').forEach(function(a){a.href='https://wa.me/'+w})}}
+ }).catch(function(){});
+})();
+</script>
+
 <script>(function(){var m=document.querySelector('footer .map');if(m&&!/(^|\.)motoroot\.com\.tr$/.test(location.hostname)&&!/github\.io$/.test(location.hostname)&&location.hostname!=='localhost'){m.innerHTML='<a class="mapfb" target="_blank" rel="noopener" href="https://www.google.com/maps?cid=17752369017940977366">📍 MotoRoot\'u Google Haritalar\'da aç</a>';m.style.height='auto';m.style.border='0';m.style.background='none'}})();</script>
 
 
@@ -306,8 +322,11 @@ $('more').addEventListener('click',render);
 $('fl').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.value;apply()});
 $('clr').addEventListener('click',()=>{Object.assign(st,{c:'',q:'',u:'',b:'',z:'',m:''});$('q').value='';apply()});
 
-fetch('products.json').then(r=>r.json()).then(d=>{
+fetch('products.json').then(r=>r.json()).then(async d=>{
  all=d.map(p=>({...p,L:p.u,u:p.y||'',n:norm([p.t,p.c,p.y,p.b,p.m].join(' '))}));
+ try{const ov=await fetch('content/urunler.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);const idOf=x=>{const m=String(x||'').match(/(\d{6,})(?:\/detay)?\/?(?:[?#].*)?$/);return m?m[1]:''};
+  if(ov&&Array.isArray(ov.duzenlemeler)){const map={};ov.duzenlemeler.forEach(o=>{const k=idOf(o&&o.link);if(k)map[k]=o});
+   all=all.filter(p=>{const o=map[idOf(p.L)];if(!o)return true;if(o.gizle)return false;if(o.baslik&&o.baslik.trim()){p.t=o.baslik.trim();p.n=norm([p.t,p.c,p.y,p.b,p.m].join(' '))}if(o.fiyat>0)p.p=Math.round(o.fiyat);if(o.tukendi===true)p.so=1;return true})}}catch(e){}
  const sh=all.filter(p=>p.src==='p').length,sa=all.length-sh;
  $('stats').innerHTML=[[all.length,'ürün'],[sh,"Shopier'de"],[sa,"sahibinden'de"]].map(([n,l])=>`<div>${n}<span>${l}</span></div>`).join('');
  const pick=['Egzoz','Giyim','Kask & Vizör','Headers & Valf','Koruma','Egzoz'].map((c,i)=>(all.filter(p=>p.c===c&&!p.so&&p.g<2)[i]||all.filter(p=>p.g<2)[i*5])).filter(Boolean);

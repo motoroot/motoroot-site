@@ -1,0 +1,66 @@
+media:
+  input: img
+  output: /img
+content:
+  - name: site
+    label: Site yazıları
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: duyuru
+        label: Duyuru şeridi (en üstte sarı bant)
+        type: string
+        description: Boş bırakırsanız görünmez. Örnek "Yılbaşına özel tüm kasklarda %15 indirim"
+      - name: hero_baslik
+        label: Ana başlık
+        type: string
+      - name: hero_metin
+        label: Ana başlığın altındaki yazı
+        type: text
+      - name: siparis
+        label: "Nasıl sipariş verilir" kartları
+        type: object
+        list: { min: 3, max: 3 }
+        fields:
+          - { name: baslik, label: Kart başlığı, type: string }
+          - { name: metin, label: Kart yazısı, type: text }
+      - name: yorumlar_baslik
+        label: Yorumlar bölümü başlığı
+        type: string
+      - { name: google_puan, label: Google puanı (ör. 4,9), type: string }
+      - { name: google_yorum_sayisi, label: Google yorum sayısı, type: string }
+      - name: yorumlar
+        label: Gösterilecek Google yorumları
+        type: object
+        list: true
+        fields:
+          - { name: isim, label: "Müşteri adı (ör. Orhun A.)", type: string }
+          - { name: metin, label: Yorum, type: text }
+      - name: magaza_aciklama
+        label: Alt bölümdeki mağaza tanıtımı
+        type: text
+      - name: adres
+        label: Adres
+        type: text
+      - { name: saatler, label: Çalışma saatleri, type: string }
+      - { name: whatsapp, label: WhatsApp numarası, type: string }
+      - { name: telefon, label: Telefon, type: string }
+      - { name: eposta, label: E-posta, type: string }
+  - name: urunler
+    label: Ürün düzenlemeleri
+    type: file
+    path: content/urunler.json
+    format: json
+    fields:
+      - name: duzenlemeler
+        label: Değiştirmek istediğiniz ürünler
+        description: Ürünün Shopier veya sahibinden linkini yapıştırın, sonra değiştirmek istediğiniz alanı doldurun. Boş bıraktığınız alan değişmez.
+        type: object
+        list: true
+        fields:
+          - { name: link, label: Ürün linki (Shopier veya sahibinden), type: string }
+          - { name: baslik, label: Yeni ürün adı, type: string }
+          - { name: fiyat, label: Yeni fiyat (TL), type: number }
+          - { name: tukendi, label: Tükendi olarak göster, type: boolean }
+          - { name: gizle, label: Bu ürünü sitede gizle, type: boolean }

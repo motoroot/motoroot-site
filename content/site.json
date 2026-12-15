@@ -1,0 +1,46 @@
+{
+ "duyuru": "",
+ "hero_baslik": "Egzozdan kaska, tüm MotoRoot ürünleri tek yerde",
+ "hero_metin": "Shopier mağazamızdaki ve sahibinden ilanlarımızdaki ürünleri burada birlikte görün. Ürünü bulun; Shopier'den, sahibinden'den ya da WhatsApp'tan sipariş verin.",
+ "siparis": [
+  {
+   "baslik": "Shopier ile kartla öde",
+   "metin": "Mor “Shopier'den al” butonlu ürünlerde Shopier'in güvenli ödeme sayfasında kredi kartıyla ödeyin."
+  },
+  {
+   "baslik": "sahibinden ile satın al",
+   "metin": "Sarı “sahibinden'den al” butonlu ürünleri sahibinden.com'daki ilanımızdan satın alabilirsiniz."
+  },
+  {
+   "baslik": "WhatsApp ile sipariş",
+   "metin": "Ürün adı ve fiyatı mesaja otomatik yazılır. Havale/EFT ile ödeme veya mağazadan teslim için bize yazın."
+  }
+ ],
+ "yorumlar_baslik": "Müşterilerimiz ne diyor?",
+ "google_puan": "4,9",
+ "google_yorum_sayisi": "200",
+ "yorumlar": [
+  {
+   "isim": "Orhun A.",
+   "metin": "Akrapovic egzoz satın aldım 3. Günü elime ulaştı. Tek başıma 1 saatte takabildim montajı çok rahat. Kargosu aşırı özenilmiş paketlemesi harikaydı. İlgileri alakaları zaten tartışmaya kapalı :). Emeği geçen herkese teşekkür ederim. Güvenilir satıcı. Bir arkadaşım tavsiye etmişti, bende herkese tavsiye ediyorum."
+  },
+  {
+   "isim": "Uğur G.",
+   "metin": "İşletmeye girdiğiniz anda Profesyonelliği hissediyorsunuz. Tesadüfen yoldan geçerken girip İnterkom aldım. Teknolojik ürün kulaklığın birinde problem oldu ertesi gün gittim tek bi lafımı ikiletmedi. Kendi uğraştı şirketle görüştü sorunu teyitledi ve bekletmeden yenisini verdi. A' danZ ' ye işletmesinde herşey mevcut. Saygılı ve çözüm üretici 🙏"
+  },
+  {
+   "isim": "Sinan S.",
+   "metin": "450nk için motor koruma aldım ürünü çok beğendim. Montaj konusunda arkadaş yardımcı oldu. Çok ilgili çok yardımsever. Herkese tavsiye ederim. Kesinlikle uğramanız gereken bir yer."
+  },
+  {
+   "isim": "Yunus K.",
+   "metin": "Kaliteli ve güvenilir esnaf her bütçeye uygun ürün var ben çok kez ürün aldım ve memnun kaldım ödeme seçenekleri olarakta gayet iyi her türlü sorularınıza cevap bulabiliyorsunuz bu işletmeyi herkese tavsiye ederim."
+  }
+ ],
+ "magaza_aciklama": "İkinci el ve sıfır motosiklet ekipmanı, egzoz ve aksesuar.",
+ "adres": "Varlık Mah. Piri Reis Cad. No:26/A\nÇandıroğlu Apt., 07050 Muratpaşa / Antalya",
+ "saatler": "Pazartesi–Cumartesi 10:00–19:00",
+ "whatsapp": "0546 436 82 20",
+ "telefon": "0242 237 82 20",
+ "eposta": "motoroot020@gmail.com"
+}
