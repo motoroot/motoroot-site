@@ -2,7 +2,7 @@
 """Günlük güncelleme: python3 tools/apply_update.py guncelleme.json
 guncelleme.json:
 {
- "shopier": {"all": [{"id","t","p","i","so"}, ...]}            # Shopier mağazasındaki TÜM ürünler (tools/shopier_collect.js)
+ "shopier": {"ids": "id1,id2,...", "nw": [{"id","t","p","i","so"}], "ch": [{"id","p","so"}]}  # tools/shopier_diff.js çıktısı (veya "all": tam liste)
  "sahibinden": {"live": ["ilanno",...], "nw": [{"id","t","p","i","h"}], "ch": [{"id","p"}]}  # tools/sahibinden_page.js sayfa sonuçları birleşik
 }
 Eksik bölüm verilirse o kaynağa dokunulmaz. Güvenlik: bir kaynakta ürünlerin %20'sinden fazlası
@@ -21,7 +21,14 @@ def drop(ids,src,label):
     for p in list(d):
         if p['src']==src and p['id'][1:] in ids: d.remove(p); log['silinen'].append(p['t'])
 if 'shopier' in U:
-    allx={str(x['id']):x for x in U['shopier']['all'] if x.get('id')}
+    SH=U['shopier']
+    if 'all' in SH: allx={str(x['id']):x for x in SH['all'] if x.get('id')}
+    else:  # kısa biçim: ids (virgüllü metin veya liste) + nw + ch
+        ids=SH['ids'].split(',') if isinstance(SH['ids'],str) else SH['ids']
+        cur={p['id'][1:]:p for p in d if p['src']=='p'}
+        allx={str(k):{'id':str(k),'t':cur[str(k)]['t'] if str(k) in cur else '','p':cur[str(k)]['p'] if str(k) in cur else 0,'so':cur[str(k)].get('so',0) if str(k) in cur else 0} for k in ids if k}
+        for x in SH.get('nw',[])+SH.get('ch',[]):
+            k=str(x['id']);allx.setdefault(k,{'id':k});allx[k].update(x)
     have={p['id'][1:]:p for p in d if p['src']=='p'}
     for k,x in allx.items():
         if k in have:
