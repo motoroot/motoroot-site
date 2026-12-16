@@ -102,6 +102,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="canonical" href="{url}"><link rel="icon" href="/favicon-32.png" type="image/png">
 <meta property="og:type" content="product"><meta property="og:title" content="{title}"><meta property="og:image" content="{img}"><meta property="og:url" content="{url}">
 <script type="application/ld+json">{ld}</script>
+<script src="/tt.js" async></script>
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121314);--card:light-dark(#fff,#1c1d1f);--ink:light-dark(#18191b,#ecebe8);--mute:light-dark(#62656b,#a3a6ab);--line:light-dark(#e2dfd8,#2c2e31)}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}}
