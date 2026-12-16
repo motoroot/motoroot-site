@@ -47,7 +47,11 @@ Hiçbir yerde satın alma, ilan düzenleme, mesaj gönderme yapılmaz. Sadece ok
    Aynı platformdaki aynı adlı ilanlara (ör. farklı desenli "Tank Pad"ler) dokunulmaz. Bu rapor sadece
    kaç ilanın gizlendiğini söyler; products.json'dan silme yapma.
 
-5. Değişiklik varsa: `git add products.json index.html sitemap.xml && git commit -m "Günlük güncelleme: …" && git push`.
+4c. `python3 tools/build_feed.py` çalıştır. Google Alışveriş feed'ini (feed.xml), ürün sayfalarını (urun/),
+   ürün fotoğraflarını (i/) ve sitemap-urun.xml'i yeniler; tükenen/kaldırılan ürünlerin sayfalarını siler.
+   Çıktıdaki "urun" sayısını özete yaz. Merchant Center feed'i her gün https://motoroot.com.tr/feed.xml adresinden çeker.
+
+5. Değişiklik varsa: `git add -A products.json index.html sitemap.xml feed.xml sitemap-urun.xml robots.txt urun i && git commit -m "Günlük güncelleme: …" && git push`.
    Değişiklik yoksa commit yapma.
 
 6. 1–2 dk sonra `https://motoroot.com.tr/?v=<tarih>` aç, ürün sayısının (üstteki 1015 ürün gibi) beklendiği gibi
