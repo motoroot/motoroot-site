@@ -42,6 +42,11 @@ Hiçbir yerde satın alma, ilan düzenleme, mesaj gönderme yapılmaz. Sadece ok
    fiyat ve stokları günceller, alt bilgideki tarihi ve sitemap'i yeniler.
    %20'den fazla ürün kaybolmuş görünüyorsa silmeyi kendisi atlar.
 
+4b. `python3 tools/dedupe_report.py` çalıştır. Aynı ürün hem Shopier'de (stokta) hem sahibinden'de
+   varsa site sahibinden ilanını otomatik gizler (index.html içindeki kural), Shopier ilanı kalır.
+   Aynı platformdaki aynı adlı ilanlara (ör. farklı desenli "Tank Pad"ler) dokunulmaz. Bu rapor sadece
+   kaç ilanın gizlendiğini söyler; products.json'dan silme yapma.
+
 5. Değişiklik varsa: `git add products.json index.html sitemap.xml && git commit -m "Günlük güncelleme: …" && git push`.
    Değişiklik yoksa commit yapma.
 
@@ -49,7 +54,7 @@ Hiçbir yerde satın alma, ilan düzenleme, mesaj gönderme yapılmaz. Sadece ok
    olduğunu ve yeni ürünlerin fotoğraflarının yüklendiğini kontrol et.
 
 7. Talat Bey'e Türkçe kısa özet yaz: kaç yeni ürün (adlarıyla), kaç ürün kaldırıldı, fiyat/stok değişiklikleri,
-   atlanan kaynak varsa nedeni. Değişiklik yoksa "Bugün yeni ürün yok" de.
+   atlanan kaynak varsa nedeni, Shopier'de de olduğu için gizlenen sahibinden ilanı sayısı (yeni gizlenenleri adlarıyla). Değişiklik yoksa "Bugün yeni ürün yok" de.
 
 ## Notlar
 - Yeni ürün fotoğrafları doğrudan Shopier/sahibinden adresinden gösterilir (products.json'da `img` alanı, `g:-1`).

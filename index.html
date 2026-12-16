@@ -327,6 +327,10 @@ fetch('products.json').then(r=>r.json()).then(async d=>{
  try{const ov=await fetch('content/urunler.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);const idOf=x=>{const m=String(x||'').match(/(\d{6,})(?:\/detay)?\/?(?:[?#].*)?$/);return m?m[1]:''};
   if(ov&&Array.isArray(ov.duzenlemeler)){const map={};ov.duzenlemeler.forEach(o=>{const k=idOf(o&&o.link);if(k)map[k]=o});
    all=all.filter(p=>{const o=map[idOf(p.L)];if(!o)return true;if(o.gizle)return false;if(o.baslik&&o.baslik.trim()){p.t=o.baslik.trim();p.n=norm([p.t,p.c,p.y,p.b,p.m].join(' '))}if(o.fiyat>0)p.p=Math.round(o.fiyat);if(o.tukendi===true)p.so=1;return true})}}catch(e){}
+ // Aynı ürün hem Shopier'de (stokta) hem sahibinden'de varsa sadece Shopier ilanı gösterilir.
+ const dk=t=>norm(String(t||'')).replace(/^motoroot\s+/,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const shK=new Set(all.filter(p=>p.src==='p'&&!p.so).map(p=>dk(p.t)));
+ all=all.filter(p=>!(p.src==='s'&&shK.has(dk(p.t))));
  const sh=all.filter(p=>p.src==='p').length,sa=all.length-sh;
  $('stats').innerHTML=[[all.length,'ürün'],[sh,"Shopier'de"],[sa,"sahibinden'de"]].map(([n,l])=>`<div>${n}<span>${l}</span></div>`).join('');
  const pick=['Egzoz','Giyim','Kask & Vizör','Headers & Valf','Koruma','Egzoz'].map((c,i)=>(all.filter(p=>p.c===c&&!p.so&&p.g<2)[i]||all.filter(p=>p.g<2)[i*5])).filter(Boolean);
