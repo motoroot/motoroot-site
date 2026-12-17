@@ -57,10 +57,12 @@ button,input,select{font:inherit;font-size:16px}
 .search{display:flex;background:#fff;border-radius:12px;overflow:hidden;max-width:520px}
 .search input{flex:1;border:0;padding:0 16px;min-height:52px;color:#18191b;background:#fff}
 .search button{border:0;background:#141414;color:#fff;font-weight:600;padding:0 20px;cursor:pointer}
-.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#2a2b2e;display:block}
-.mosaic img:nth-child(2){transform:translateY(18px)}.mosaic img:nth-child(5){transform:translateY(18px)}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.mosaic{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.mosaic img:nth-child(n){transform:none}}
+.hvid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px;justify-self:end;width:100%}
+.hvid figure{margin:0;position:relative}
+.hvid figure:nth-child(2){transform:translateY(22px)}
+.hvid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#2a2b2e}
+.hvid figcaption{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hvid{justify-self:stretch;max-width:none}.hvid figure:nth-child(2){transform:none}}
 </style>
 <div id="duyuru" hidden style="background:#ffd100;color:#141414;text-align:center;font-weight:700;padding:10px 16px;font-size:15px"></div>
 <header class="top">
@@ -82,32 +84,15 @@ button,input,select{font:inherit;font-size:16px}
      <button type="submit">Ara</button>
     </form>
    </div>
-   <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+   <div class="hvid" aria-label="Mağazamızdan videolar">
+    <figure><video autoplay muted loop playsinline preload="metadata" poster="/video/magaza-tanitim.jpg" data-ad="magaza-tanitim" controls><source src="/video/magaza-tanitim.mp4" type="video/mp4"></video><figcaption>Mağaza turu</figcaption></figure>
+    <figure><video playsinline preload="none" poster="/video/kask-vitrin.jpg" data-ad="kask-vitrin" controls><source src="/video/kask-vitrin.mp4" type="video/mp4"></video><figcaption>Kask ve mont vitrini</figcaption></figure>
+   </div>
   </section>
  </div>
 </header>
-<style>
-.vids{padding:28px 0;border-bottom:1px solid var(--line)}
-.vids .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-@media(max-width:760px){.vids .wrap{grid-template-columns:1fr}}
-.vids h2{font-size:28px;margin:0 0 4px}
-.vids .sub{color:var(--mute);margin:0 0 18px;font-size:15px}
-.vids .vg{display:grid;grid-template-columns:repeat(2,minmax(0,210px));gap:12px}
-@media(max-width:760px){.vids .vg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.vids figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
-.vids figcaption{padding:10px 14px;font-size:14px;font-weight:600}
-</style>
-<section class="vids" aria-labelledby="vidh"><div class="wrap">
- <div><h2 id="vidh">Mağazamızı yakından görün</h2>
- <p class="sub">Antalya Muratpaşa'daki mağazamızdan gerçek görüntüler. Ürünleri gelip deneyebilir, montajı mağazada yaptırabilirsiniz. Google'da 4,9 puan, 200+ müşteri yorumu.</p></div>
- <div class="vg">
-  <figure><video controls playsinline preload="none" poster="/video/magaza-tanitim.jpg" data-ad="magaza-tanitim"><source src="/video/magaza-tanitim.mp4" type="video/mp4"></video><figcaption>Mağaza turu · mont, kask, aksesuar</figcaption></figure>
-  <figure><video controls playsinline preload="none" poster="/video/kask-vitrin.jpg" data-ad="kask-vitrin"><source src="/video/kask-vitrin.mp4" type="video/mp4"></video><figcaption>Kask ve mont vitrinimiz</figcaption></figure>
- </div>
-</div></section>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"VideoObject","name":"MotoRoot Antalya motosiklet ekipmanı mağaza turu","description":"Antalya Muratpaşa'daki MotoRoot mağazasında motosiklet montları, kasklar, eldivenler ve aksesuarlar.","thumbnailUrl":"https://motoroot.com.tr/video/magaza-tanitim.jpg","contentUrl":"https://motoroot.com.tr/video/magaza-tanitim.mp4","uploadDate":"2026-12-17","duration":"PT38S"},{"@context":"https://schema.org","@type":"VideoObject","name":"MotoRoot kask ve mont vitrini","description":"MotoRoot mağazasındaki kask ve mont çeşitleri; peşin fiyatına 3 taksit, 12 taksite varan seçenekler.","thumbnailUrl":"https://motoroot.com.tr/video/kask-vitrin.jpg","contentUrl":"https://motoroot.com.tr/video/kask-vitrin.mp4","uploadDate":"2026-12-17","duration":"PT1M8S"}]</script>
-<script>document.querySelectorAll('.vids video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('.vids video').forEach(function(o){if(o!==v)o.pause()});try{gtag('event','video_izleme',{video:v.dataset.ad})}catch(e){}},{once:false})})</script>
+<script>document.querySelectorAll('.hvid video').forEach(function(v){v.addEventListener('play',function(){if(v.muted&&v.autoplay)return;document.querySelectorAll('.hvid video').forEach(function(o){if(o!==v)o.pause()});try{gtag('event','video_izleme',{video:v.dataset.ad})}catch(e){}});v.addEventListener('volumechange',function(){if(!v.muted&&!v.dataset.t){v.dataset.t=1;try{gtag('event','video_izleme',{video:v.dataset.ad})}catch(e){}}})})</script>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -357,8 +342,6 @@ fetch('products.json').then(r=>r.json()).then(async d=>{
  const sh=all.filter(p=>p.src==='p').length,sa=all.length-sh;
  $('stats').innerHTML=[[all.length,'ürün'],[sh,"Shopier'de"],[sa,"sahibinden'de"]].map(([n,l])=>`<div>${n}<span>${l}</span></div>`).join('');
  const pick=['Egzoz','Giyim','Kask & Vizör','Headers & Valf','Koruma','Egzoz'].map((c,i)=>(all.filter(p=>p.c===c&&!p.so&&p.g<2)[i]||all.filter(p=>p.g<2)[i*5])).filter(Boolean);
- $('mosaic').innerHTML=pick.map(p=>`<img data-id="${esc(p.id)}" data-g="${p.g}"${p.img?` data-src="${esc(p.img)}"`:''} alt="">`).join('');
- for(const im of $('mosaic').querySelectorAll('img'))fill(im);
  apply();
 }).catch(()=>{$('load').textContent='Ürünler yüklenemedi. Sayfayı yenileyin.'});
 }
