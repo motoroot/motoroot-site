@@ -86,6 +86,28 @@ button,input,select{font:inherit;font-size:16px}
   </section>
  </div>
 </header>
+<style>
+.vids{padding:28px 0;border-bottom:1px solid var(--line)}
+.vids .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+@media(max-width:760px){.vids .wrap{grid-template-columns:1fr}}
+.vids h2{font-size:28px;margin:0 0 4px}
+.vids .sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.vids .vg{display:grid;grid-template-columns:repeat(2,minmax(0,210px));gap:12px}
+@media(max-width:760px){.vids .vg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vids figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.vids figcaption{padding:10px 14px;font-size:14px;font-weight:600}
+</style>
+<section class="vids" aria-labelledby="vidh"><div class="wrap">
+ <div><h2 id="vidh">Mağazamızı yakından görün</h2>
+ <p class="sub">Antalya Muratpaşa'daki mağazamızdan gerçek görüntüler. Ürünleri gelip deneyebilir, montajı mağazada yaptırabilirsiniz. Google'da 4,9 puan, 200+ müşteri yorumu.</p></div>
+ <div class="vg">
+  <figure><video controls playsinline preload="none" poster="/video/magaza-tanitim.jpg" data-ad="magaza-tanitim"><source src="/video/magaza-tanitim.mp4" type="video/mp4"></video><figcaption>Mağaza turu · mont, kask, aksesuar</figcaption></figure>
+  <figure><video controls playsinline preload="none" poster="/video/kask-vitrin.jpg" data-ad="kask-vitrin"><source src="/video/kask-vitrin.mp4" type="video/mp4"></video><figcaption>Kask ve mont vitrinimiz</figcaption></figure>
+ </div>
+</div></section>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"VideoObject","name":"MotoRoot Antalya motosiklet ekipmanı mağaza turu","description":"Antalya Muratpaşa'daki MotoRoot mağazasında motosiklet montları, kasklar, eldivenler ve aksesuarlar.","thumbnailUrl":"https://motoroot.com.tr/video/magaza-tanitim.jpg","contentUrl":"https://motoroot.com.tr/video/magaza-tanitim.mp4","uploadDate":"2026-12-17","duration":"PT38S"},{"@context":"https://schema.org","@type":"VideoObject","name":"MotoRoot kask ve mont vitrini","description":"MotoRoot mağazasındaki kask ve mont çeşitleri; peşin fiyatına 3 taksit, 12 taksite varan seçenekler.","thumbnailUrl":"https://motoroot.com.tr/video/kask-vitrin.jpg","contentUrl":"https://motoroot.com.tr/video/kask-vitrin.mp4","uploadDate":"2026-12-17","duration":"PT1M8S"}]</script>
+<script>document.querySelectorAll('.vids video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('.vids video').forEach(function(o){if(o!==v)o.pause()});try{gtag('event','video_izleme',{video:v.dataset.ad})}catch(e){}},{once:false})})</script>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -201,25 +223,6 @@ main{padding:22px 0 40px}
 .revs .cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .revs .src{font-size:13px;color:var(--mute);margin-top:12px}
 </style>
-<style>
-.vids{padding:36px 0 8px;border-top:1px solid var(--line)}
-.vids h2{font-size:28px;margin:0 0 4px}
-.vids .sub{color:var(--mute);margin:0 0 18px;font-size:15px}
-.vids .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,320px));gap:16px}
-.vids figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
-.vids figcaption{padding:10px 14px;font-size:14px;font-weight:600}
-</style>
-<section class="vids" aria-labelledby="vidh"><div class="wrap">
- <h2 id="vidh">Mağazamızı yakından görün</h2>
- <p class="sub">Antalya Muratpaşa'daki mağazamızdan gerçek görüntüler. Ürünleri gelip deneyebilir, montajı mağazada yaptırabilirsiniz.</p>
- <div class="vg">
-  <figure><video controls playsinline preload="none" poster="/video/magaza-tanitim.jpg" data-ad="magaza-tanitim"><source src="/video/magaza-tanitim.mp4" type="video/mp4"></video><figcaption>Mağaza turu · mont, kask, aksesuar</figcaption></figure>
-  <figure><video controls playsinline preload="none" poster="/video/kask-vitrin.jpg" data-ad="kask-vitrin"><source src="/video/kask-vitrin.mp4" type="video/mp4"></video><figcaption>Kask ve mont vitrinimiz</figcaption></figure>
- </div>
-</div></section>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"VideoObject","name":"MotoRoot Antalya motosiklet ekipmanı mağaza turu","description":"Antalya Muratpaşa'daki MotoRoot mağazasında motosiklet montları, kasklar, eldivenler ve aksesuarlar.","thumbnailUrl":"https://motoroot.com.tr/video/magaza-tanitim.jpg","contentUrl":"https://motoroot.com.tr/video/magaza-tanitim.mp4","uploadDate":"2026-12-17","duration":"PT38S"},{"@context":"https://schema.org","@type":"VideoObject","name":"MotoRoot kask ve mont vitrini","description":"MotoRoot mağazasındaki kask ve mont çeşitleri; peşin fiyatına 3 taksit, 12 taksite varan seçenekler.","thumbnailUrl":"https://motoroot.com.tr/video/kask-vitrin.jpg","contentUrl":"https://motoroot.com.tr/video/kask-vitrin.mp4","uploadDate":"2026-12-17","duration":"PT1M8S"}]</script>
-<script>document.querySelectorAll('.vids video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('.vids video').forEach(function(o){if(o!==v)o.pause()});try{gtag('event','video_izleme',{video:v.dataset.ad})}catch(e){}},{once:false})})</script>
 <section class="revs" aria-labelledby="revh"><div class="wrap">
  <div class="hd"><h2 id="revh" data-k="yorumlar_baslik">Müşterilerimiz ne diyor?</h2><a class="score" target="_blank" rel="noopener" href="https://www.google.com/maps?cid=17752369017940977366" aria-label="Google'da 4,9 puan, 200 yorum"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg><b data-k="google_puan">4,9</b><span class="st">★★★★★</span><span><span data-k="google_yorum_sayisi">200</span> yorum</span></a></div>
  <div class="grid" id="rvgrid"><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>Akrapovic egzoz satın aldım 3. Günü elime ulaştı. Tek başıma 1 saatte takabildim montajı çok rahat. Kargosu aşırı özenilmiş paketlemesi harikaydı. İlgileri alakaları zaten tartışmaya kapalı :). Emeği geçen herkese teşekkür ederim. Güvenilir satıcı. Bir arkadaşım tavsiye etmişti, bende herkese tavsiye ediyorum.</blockquote><figcaption><b>Orhun A.</b> · Google yorumu</figcaption></figure><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>İşletmeye girdiğiniz anda Profesyonelliği hissediyorsunuz. Tesadüfen yoldan geçerken girip İnterkom aldım. Teknolojik ürün kulaklığın birinde problem oldu ertesi gün gittim tek bi lafımı ikiletmedi. Kendi uğraştı şirketle görüştü sorunu teyitledi ve bekletmeden yenisini verdi. A&#x27; danZ &#x27; ye işletmesinde herşey mevcut. Saygılı ve çözüm üretici 🙏</blockquote><figcaption><b>Uğur G.</b> · Google yorumu</figcaption></figure><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>450nk için motor koruma aldım ürünü çok beğendim. Montaj konusunda arkadaş yardımcı oldu. Çok ilgili çok yardımsever. Herkese tavsiye ederim. Kesinlikle uğramanız gereken bir yer.</blockquote><figcaption><b>Sinan S.</b> · Google yorumu</figcaption></figure><figure class="rv"><div class="st" aria-label="5 yıldız">★★★★★</div><blockquote>Kaliteli ve güvenilir esnaf her bütçeye uygun ürün var ben çok kez ürün aldım ve memnun kaldım ödeme seçenekleri olarakta gayet iyi her türlü sorularınıza cevap bulabiliyorsunuz bu işletmeyi herkese tavsiye ederim.</blockquote><figcaption><b>Yunus K.</b> · Google yorumu</figcaption></figure></div>
